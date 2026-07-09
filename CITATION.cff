@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: "Vowel Voice Banks — VocalSet"
+message: >-
+  These voice banks are derived from the VocalSet singing dataset (CC BY 4.0).
+  If you use them, please credit the original dataset (below) and note that
+  changes were made.
+type: dataset
+abstract: >-
+  Short (default 80 ms), uniform, game-ready vowel clips (a e i o u) for 20
+  professional singers — female and male — cut from the steady state of the
+  "long straight" sustained tones in the VocalSet singing dataset, with
+  micro-fades and loudness normalization, plus a browser preview and a
+  re-runnable processing script.
+authors:
+  - family-names: Blackman
+    given-names: Matt
+license: MIT
+repository-code: "https://github.com/mblackman/vocalset-vowel-voicebanks"
+keywords:
+  - vowels
+  - singing
+  - speech
+  - text-to-speech
+  - animalese
+  - game-audio
+references:
+  - type: conference-paper
+    title: "VocalSet: A Singing Voice Dataset"
+    authors:
+      - family-names: Wilkins
+        given-names: Julia
+      - family-names: Seetharaman
+        given-names: Prem
+      - family-names: Wahl
+        given-names: Alison
+      - family-names: Pardo
+        given-names: Bryan
+    collection-title: >-
+      Proceedings of the 19th International Society for Music Information
+      Retrieval Conference (ISMIR 2018)
+    year: 2018
+    license: CC-BY-4.0
+    url: "https://zenodo.org/records/1442513"

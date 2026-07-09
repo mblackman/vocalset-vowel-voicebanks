@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Voice Banks — VocalSet</title>
+<meta name="description" content="Audition short, game-ready vowel clips (a e i o u) for 20 professional singers from the VocalSet singing dataset (CC BY 4.0).">
+<style>
+:root{
+  --bg:#efecf3; --panel:#ffffff; --panel-2:#f7f5fa; --text:#1b1622;
+  --muted:#6b6478; --line:#e3ddeb; --accent:#e2591f; --accent-2:#c23d7f;
+  --peak:#c98a1c; --shadow:0 1px 2px rgba(27,22,34,.06),0 8px 24px rgba(27,22,34,.06);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Menlo","Cascadia Code","Roboto Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f0c16; --panel:#17131f; --panel-2:#1e1929; --text:#f0ebf5;
+    --muted:#9a90a8; --line:#2a2334; --accent:#ff7a45; --accent-2:#e85fa0;
+    --peak:#ffcf5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#efecf3; --panel:#ffffff; --panel-2:#f7f5fa; --text:#1b1622;
+  --muted:#6b6478; --line:#e3ddeb; --accent:#e2591f; --accent-2:#c23d7f;
+  --peak:#c98a1c; --shadow:0 1px 2px rgba(27,22,34,.06),0 8px 24px rgba(27,22,34,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#0f0c16; --panel:#17131f; --panel-2:#1e1929; --text:#f0ebf5;
+  --muted:#9a90a8; --line:#2a2334; --accent:#ff7a45; --accent-2:#e85fa0;
+  --peak:#ffcf5c; --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--text); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1120px; margin:0 auto; padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 64px}
+.mono{font-family:var(--mono)}
+a{color:var(--accent)}
+/* masthead */
+.masthead{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap}
+.eyebrow{font-family:var(--mono); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--muted); display:flex; align-items:center; gap:.6em; margin:0 0 14px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+h1{font-size:clamp(2.1rem,6vw,3.3rem); line-height:1.03; margin:0; font-weight:800;
+  letter-spacing:-.03em; text-wrap:balance}
+h1 .thin{font-weight:300; color:var(--muted)}
+.lede{max-width:60ch; color:var(--muted); font-size:1.02rem; line-height:1.5; margin:16px 0 0}
+.lede b{color:var(--text); font-weight:600}
+.themebtn{font-family:var(--mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px;
+  padding:8px 13px; cursor:pointer; white-space:nowrap}
+.themebtn:hover{color:var(--text); border-color:var(--accent)}
+.mast-actions{display:flex; gap:8px; align-items:center}
+a.themebtn{text-decoration:none}
+[hidden]{display:none!important}
+/* now-playing / scope */
+.stage{margin-top:clamp(24px,4vw,40px); background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; box-shadow:var(--shadow); padding:clamp(16px,3vw,22px)}
+.stage-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; flex-wrap:wrap}
+.now{font-family:var(--mono); font-size:.9rem; color:var(--muted)}
+.now b{color:var(--accent); font-weight:600}
+.now .ipa{color:var(--text)}
+.vol{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:.72rem;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.vol input[type=range]{width:120px; accent-color:var(--accent); cursor:pointer}
+.scope-wrap{border-radius:12px; overflow:hidden; border:1px solid var(--line); background:
+  radial-gradient(120% 160% at 50% -30%, color-mix(in srgb,var(--accent) 9%,transparent), transparent 60%),
+  var(--panel-2)}
+#scope{display:block; width:100%; height:110px}
+.say{margin-top:12px}
+.say input{width:100%; font-family:var(--mono); font-size:.85rem; background:var(--panel-2);
+  border:1px solid var(--line); border-radius:9px; padding:9px 13px; color:var(--text);
+  outline:none; transition:border-color .15s}
+.say input:focus{border-color:var(--accent)}
+/* toolbar */
+.toolbar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:clamp(28px,4vw,44px) 0 20px}
+.tab{font-family:var(--mono); font-size:.82rem; letter-spacing:.06em; text-transform:uppercase;
+  padding:9px 15px; border-radius:999px; border:1px solid var(--line); background:var(--panel);
+  color:var(--muted); display:inline-flex; gap:8px; align-items:center; cursor:pointer; transition:.15s}
+.tab:hover{color:var(--text)}
+.tab.active{background:var(--text); color:var(--bg); border-color:transparent}
+.tab .count{font-size:.7rem; opacity:.7; font-variant-numeric:tabular-nums}
+#filter{margin-left:auto; font-family:var(--mono); font-size:.82rem; background:var(--panel);
+  border:1px solid var(--line); border-radius:999px; padding:9px 15px; color:var(--text);
+  outline:none; width:160px; transition:border-color .15s}
+#filter:focus{border-color:var(--accent)}
+/* grid */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(224px,1fr)); gap:14px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:15px 15px 13px; display:flex; flex-direction:column; gap:13px; transition:border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card.playing{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.card .id{font-family:var(--mono); font-size:1.02rem; font-weight:600; letter-spacing:.04em}
+.card .btns{display:flex; gap:6px}
+.card .all,.card .dl{font-family:var(--mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--text); background:var(--panel-2); border:1px solid var(--line); border-radius:9px;
+  padding:6px 10px; cursor:pointer; transition:.15s}
+.card .all:hover,.card .dl:hover{background:var(--accent); color:#fff; border-color:transparent}
+.card .dl:disabled{opacity:.5; cursor:wait}
+.pads{display:grid; grid-template-columns:repeat(5,1fr); gap:6px}
+.pad{aspect-ratio:1/1.08; border-radius:9px; background:var(--panel-2); border:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  color:var(--text); cursor:pointer; transition:.12s; line-height:1}
+.pad:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel-2)); border-color:var(--accent)}
+.pad:active{transform:translateY(1px)}
+.pad .l{font-weight:700; font-size:1.05rem}
+.pad .ipa{font-family:var(--mono); font-size:.62rem; color:var(--muted)}
+.pad.lit{background:var(--accent); border-color:transparent}
+.pad.lit .l,.pad.lit .ipa{color:#fff}
+button{font:inherit}
+button:focus-visible,.pad:focus-visible,.tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.notice{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:10px; padding:14px 16px; color:var(--muted); font-size:.9rem; line-height:1.55}
+.notice code{font-family:var(--mono); background:var(--panel-2); padding:1px 6px; border-radius:5px; color:var(--text)}
+/* footer */
+footer{margin-top:48px; padding-top:24px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:.85rem; line-height:1.6}
+footer h2{font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--text); margin:0 0 12px}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px 32px}
+.vtable{width:100%; border-collapse:collapse; font-family:var(--mono); font-size:.8rem}
+.vtable th,.vtable td{text-align:left; padding:5px 10px 5px 0; border-bottom:1px solid var(--line)}
+.vtable th{color:var(--muted); font-weight:500; letter-spacing:.06em; text-transform:uppercase; font-size:.68rem}
+.vtable .k{color:var(--accent); font-weight:600}
+.specs{display:flex; flex-wrap:wrap; gap:8px 10px; margin:0 0 4px; padding:0; list-style:none}
+.specs li{font-family:var(--mono); font-size:.72rem; background:var(--panel);
+  border:1px solid var(--line); border-radius:7px; padding:5px 10px}
+.specs b{color:var(--text); font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  #filter{margin-left:0; width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> VocalSet · singing dataset · CC BY 4.0</p>
+      <h1>Vowel&nbsp;Voice&nbsp;Banks <span class="thin">/&#8201;a e i o u&#8201;/</span></h1>
+      <p class="lede">Short, game-ready vowel clips for <b id="stat-speakers">20&#8201;singers</b> — female and
+        male professional vocalists. Every clip is trimmed to <b id="stat-ms">80&#8201;ms</b>, cut from the
+        sustained tone's steady state and normalized, so they drop straight into a text-to-voice /
+        Animalese-style engine. Tap a vowel to hear it.</p>
+    </div>
+    <div class="mast-actions">
+      <a class="themebtn" id="ghlink" hidden>&#8595; Get the WAVs</a>
+      <button class="themebtn" id="theme" type="button" aria-label="Toggle color theme">◐ Theme</button>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Playback">
+    <div class="stage-head">
+      <div class="now" id="now">Tap any vowel to play</div>
+      <label class="vol">Vol <input type="range" id="vol" min="0" max="100" value="90" aria-label="Volume"></label>
+    </div>
+    <div class="scope-wrap"><canvas id="scope" width="1040" height="110"></canvas></div>
+    <div class="say"><input id="say" type="text" autocomplete="off" spellcheck="false"
+      placeholder="type here to speak it — every letter plays a vowel from the last voice you tapped"
+      aria-label="Type to speak using the last played voice"></div>
+  </section>
+
+  <div class="toolbar" id="tabs"></div>
+  <div id="grid" class="grid"></div>
+  <div id="msg"></div>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <h2>Vowel mapping</h2>
+        <table class="vtable">
+          <thead><tr><th>Letter</th><th>IPA</th><th>As in</th></tr></thead>
+          <tbody id="vmap"></tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Processing</h2>
+        <ul class="specs" id="specs">
+          <li><b>80 ms</b> uniform</li><li><b>&minus;1 dBFS</b> normalized</li>
+          <li><b>3 ms</b> micro-fades</li><li><b>16-bit / 44.1 kHz</b> mono PCM</li>
+        </ul>
+        <p style="margin:10px 0 0">Each source token is a sustained "long straight" tone; the clip is
+          cut from the middle of its steady state (found from the signal's own energy envelope), so
+          playback starts on signal, not silence, and edges hit true zero for click-free back-to-back
+          playback. Regenerate or retune with <span class="mono">make_voicebanks.py</span>.</p>
+        <p style="margin:10px 0 0"><b style="color:var(--text)">Grabbing clips:</b> shift-click any
+          vowel to save its wav, or use <span class="mono">&#8595; zip</span> to download a
+          speaker's whole bank.</p>
+      </div>
+      <div>
+        <h2>Attribution</h2>
+        <p>Recordings from <a href="https://zenodo.org/records/1442513">VocalSet</a> —
+          Wilkins, Seetharaman, Wahl &amp; Pardo (2018), <em>VocalSet: A Singing Voice Dataset</em>,
+          ISMIR 2018.</p>
+        <p>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>.
+          These clips are cut, faded and normalized from the originals — changes were made.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const GROUP_ORDER = ["female","male"];
+  const grid = document.getElementById("grid");
+  const tabs = document.getElementById("tabs");
+  const nowEl = document.getElementById("now");
+  const msg = document.getElementById("msg");
+  let manifest=null, group=GROUP_ORDER[0], last={g:null, id:null};
+  let ctx=null, master=null, analyser=null, td=null, raf=0;
+  const cache = new Map(), playing = [];
+
+  // ---------- audio ----------
+  function audio(){
+    if(ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = document.getElementById("vol").value/100;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+    td = new Uint8Array(analyser.fftSize);
+    master.connect(analyser); analyser.connect(ctx.destination);
+    return ctx;
+  }
+  async function getBuffer(g,id,L){
+    const key = g+"/"+id+"/"+L;
+    if(cache.has(key)) return cache.get(key);
+    audio();
+    const res = await fetch("voicebanks/"+g+"/"+id+"/"+L+".wav");
+    if(!res.ok) throw new Error("fetch "+key+" -> "+res.status);
+    const buf = await ctx.decodeAudioData(await res.arrayBuffer());
+    cache.set(key, buf); return buf;
+  }
+  function play(buf, when){
+    const s = ctx.createBufferSource();
+    s.buffer = buf; s.connect(master); s.start(when||0);
+    playing.push(s); s.onended = ()=>{ const i=playing.indexOf(s); if(i>=0) playing.splice(i,1); };
+    startScope(); return s;
+  }
+  function label(g,id,L){
+    const v = manifest.vowels[L];
+    nowEl.innerHTML = `<b>${g} · ${id}</b> &nbsp; ${L} <span class="ipa">/${v.ipa}/</span> &nbsp;<span style="color:var(--muted)">${v.word}</span>`;
+  }
+  async function playPad(g,id,L,padEl,card){
+    try{
+      audio(); if(ctx.state==="suspended") await ctx.resume();
+      const buf = await getBuffer(g,id,L);
+      play(buf, ctx.currentTime);
+      last = {g, id};
+      label(g,id,L);
+      litPad(padEl); markCard(card);
+    }catch(e){ showError(e); }
+  }
+  async function playAll(g,id,card){
+    try{
+      audio(); if(ctx.state==="suspended") await ctx.resume();
+      const letters = manifest.groups[g].vowels;
+      const bufs = await Promise.all(letters.map(L=>getBuffer(g,id,L)));
+      last = {g, id};
+      markCard(card);
+      const t0 = ctx.currentTime + 0.05, gap = 0.34;
+      const pads = card.querySelectorAll(".pad");
+      letters.forEach((L,i)=>{
+        play(bufs[i], t0 + i*gap);
+        setTimeout(()=>{ label(g,id,L); litPad(pads[i]); }, (0.05 + i*gap)*1000);
+      });
+    }catch(e){ showError(e); }
+  }
+  function litPad(p){ if(!p) return; p.classList.add("lit"); setTimeout(()=>p.classList.remove("lit"),150); }
+  function markCard(card){
+    document.querySelectorAll(".card.playing").forEach(c=>c.classList.remove("playing"));
+    if(card){ card.classList.add("playing"); setTimeout(()=>card.classList.remove("playing"),1900); }
+  }
+  function showError(e){
+    msg.innerHTML = `<div class="notice"><b>Couldn't load audio.</b> This page reads the
+      <code>voicebanks/</code> files over HTTP. On GitHub Pages it just works; to preview locally,
+      serve the folder — e.g. <code>python3 -m http.server</code> — instead of opening the file directly.
+      <br><span class="mono" style="font-size:.78rem">(${String(e.message||e)})</span></div>`;
+  }
+
+  // ---------- downloads ----------
+  function clipUrl(g,id,L){ return "voicebanks/"+g+"/"+id+"/"+L+".wav"; }
+  function saveAs(href,name){
+    const a=document.createElement("a"); a.href=href; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function saveClip(g,id,L){ saveAs(clipUrl(g,id,L), g+"-"+id+"-"+L+".wav"); }
+  // minimal ZIP writer (stored, no compression — the wavs are tiny and already dense)
+  const CRC_T=(()=>{ const t=new Uint32Array(256);
+    for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=(c&1)?0xEDB88320^(c>>>1):c>>>1; t[n]=c; }
+    return t; })();
+  function crc32(b){ let c=~0; for(let i=0;i<b.length;i++) c=CRC_T[(c^b[i])&255]^(c>>>8); return ~c>>>0; }
+  function makeZip(entries){
+    const enc=new TextEncoder(), parts=[], dirs=[]; let off=0, dirLen=0;
+    const u16=v=>[v&255,v>>>8&255], u32=v=>[v&255,v>>>8&255,v>>>16&255,v>>>24&255];
+    for(const en of entries){
+      const name=enc.encode(en.name), crc=crc32(en.data), n=en.data.length;
+      const head=Uint8Array.from([80,75,3,4,...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),
+        ...u32(crc),...u32(n),...u32(n),...u16(name.length),...u16(0)]);
+      parts.push(head,name,en.data);
+      dirs.push({name,crc,n,off});
+      off+=head.length+name.length+n;
+    }
+    const cd=[];
+    for(const d of dirs){
+      const head=Uint8Array.from([80,75,1,2,...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),
+        ...u32(d.crc),...u32(d.n),...u32(d.n),...u16(d.name.length),...u16(0),...u16(0),
+        ...u16(0),...u16(0),...u32(0),...u32(d.off)]);
+      cd.push(head,d.name); dirLen+=head.length+d.name.length;
+    }
+    const end=Uint8Array.from([80,75,5,6,...u16(0),...u16(0),...u16(dirs.length),...u16(dirs.length),
+      ...u32(dirLen),...u32(off),...u16(0)]);
+    return new Blob([...parts,...cd,end],{type:"application/zip"});
+  }
+  async function downloadBank(g,id,btn){
+    if(btn){ btn.disabled=true; btn.textContent="…"; }
+    try{
+      const entries = await Promise.all(manifest.groups[g].vowels.map(async L=>{
+        const res = await fetch(clipUrl(g,id,L));
+        if(!res.ok) throw new Error("fetch "+g+"/"+id+"/"+L+" -> "+res.status);
+        return {name:id+"/"+L+".wav", data:new Uint8Array(await res.arrayBuffer())};
+      }));
+      const url = URL.createObjectURL(makeZip(entries));
+      saveAs(url, g+"-"+id+"-vowels.zip");
+      setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    }finally{
+      if(btn){ btn.disabled=false; btn.innerHTML="&#8595; zip"; }
+    }
+  }
+
+  // ---------- oscilloscope ----------
+  const scope = document.getElementById("scope"), sc = scope.getContext("2d");
+  function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function sizeScope(){
+    const dpr = window.devicePixelRatio||1, r = scope.getBoundingClientRect();
+    scope.width = Math.max(320, r.width*dpr); scope.height = 110*dpr;
+    sc.setTransform(dpr,0,0,dpr,0,0); if(!raf) idle();
+  }
+  function idle(){ const w=scope.clientWidth,h=110; sc.clearRect(0,0,w,h);
+    sc.strokeStyle=css("--line"); sc.lineWidth=1; sc.beginPath(); sc.moveTo(0,h/2); sc.lineTo(w,h/2); sc.stroke(); }
+  function startScope(){ if(!raf) raf=requestAnimationFrame(draw); }
+  function draw(){
+    const w=scope.clientWidth,h=110; analyser.getByteTimeDomainData(td);
+    sc.clearRect(0,0,w,h);
+    sc.strokeStyle=css("--line"); sc.lineWidth=1; sc.beginPath(); sc.moveTo(0,h/2); sc.lineTo(w,h/2); sc.stroke();
+    const g=sc.createLinearGradient(0,0,w,0); g.addColorStop(0,css("--accent-2")); g.addColorStop(1,css("--accent"));
+    sc.strokeStyle=g; sc.lineWidth=2; sc.lineJoin="round"; sc.beginPath();
+    const n=td.length, step=w/n;
+    for(let i=0;i<n;i++){ const y=(td[i]/128-1)*(h*0.42)+h/2, x=i*step; i?sc.lineTo(x,y):sc.moveTo(x,y); }
+    sc.stroke();
+    if(playing.length){ raf=requestAnimationFrame(draw); }
+    else { raf=0; setTimeout(()=>{ if(!playing.length) idle(); },140); }
+  }
+
+  // ---------- render ----------
+  function renderTabs(){
+    const gs = GROUP_ORDER.filter(g=>manifest.groups[g]);
+    if(!manifest.groups[group]) group = gs[0];   // fall back to a group that exists
+    tabs.innerHTML = "";
+    gs.forEach(g=>{
+      const b=document.createElement("button");
+      b.className="tab"+(g===group?" active":""); b.type="button"; b.dataset.group=g;
+      b.innerHTML = g[0].toUpperCase()+g.slice(1)+` <span class="count">${manifest.groups[g].count}</span>`;
+      tabs.appendChild(b);
+    });
+    const f=document.createElement("input");
+    f.id="filter"; f.type="text"; f.placeholder="filter id…"; f.autocomplete="off";
+    f.setAttribute("aria-label","Filter speakers by id");
+    tabs.appendChild(f);
+    f.addEventListener("input", ()=>renderGrid(f.value.trim().toLowerCase()));
+  }
+  function renderGrid(q){
+    q = q||"";
+    const g = group, info = manifest.groups[g], ipa = manifest.vowels;
+    grid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    info.speakers.filter(id=>!q||id.includes(q)).forEach(id=>{
+      const card=document.createElement("div"); card.className="card"; card.dataset.id=id;
+      const pads = info.vowels.map(L=>
+        `<button class="pad" type="button" data-l="${L}" title="click to play &middot; shift-click to save the wav" aria-label="Play ${L} for ${id}"><span class="l">${L}</span><span class="ipa">${ipa[L].ipa}</span></button>`).join("");
+      card.innerHTML = `<div class="card-top"><span class="id">${id}</span><span class="btns">`+
+        `<button class="dl" type="button" title="download ${id}'s bank as a zip" aria-label="Download all vowels for ${id}">&#8595; zip</button>`+
+        `<button class="all" type="button" aria-label="Play all vowels for ${id}">&#9654; all</button></span></div>`+
+        `<div class="pads">${pads}</div>`;
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+    grid.querySelector(".pad") || (grid.innerHTML =
+      `<p class="mono" style="color:var(--muted);font-size:.85rem">No speaker matches &ldquo;${q}&rdquo;.</p>`);
+  }
+  function renderVmap(){
+    const b=document.getElementById("vmap");
+    b.innerHTML = Object.entries(manifest.vowels).map(([L,v])=>
+      `<tr><td class="k">${L}</td><td>/${v.ipa}/</td><td>${v.word}</td></tr>`).join("");
+  }
+  function fillMeta(){
+    const p = manifest.params || {};
+    const speakers = GROUP_ORDER.reduce((s,g)=>s+((manifest.groups[g]||{}).count||0),0);
+    const ms = p.target_ms!=null ? +p.target_ms : 80;
+    const set=(id,html)=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; };
+    set("stat-speakers", speakers+"&#8201;singers");
+    set("stat-ms", ms+"&#8201;ms");
+    const kHz = ((p.sample_rate_hz||16000)/1000);
+    const norm = p.normalize==="none" ? "un-normalized"
+      : (p.normalize==="rms"?"RMS":"peak")+" "+(p.norm_dbfs!=null?p.norm_dbfs:-1)+" dBFS";
+    const specs = document.getElementById("specs");
+    if(specs) specs.innerHTML =
+      `<li><b>${ms} ms</b> uniform</li>`+
+      `<li><b>${norm}</b></li>`+
+      `<li><b>${p.fade_ms!=null?p.fade_ms:3} ms</b> micro-fades</li>`+
+      `<li><b>${p.bit_depth||16}-bit / ${kHz} kHz</b> mono PCM</li>`;
+  }
+
+  // ---------- events ----------
+  grid.addEventListener("click", e=>{
+    const card=e.target.closest(".card"); if(!card) return;
+    const id=card.dataset.id, pad=e.target.closest(".pad");
+    if(pad){
+      if(e.shiftKey){ saveClip(group,id,pad.dataset.l); return; }
+      playPad(group,id,pad.dataset.l,pad,card); return;
+    }
+    const dl=e.target.closest(".dl");
+    if(dl){ downloadBank(group,id,dl).catch(showError); return; }
+    if(e.target.closest(".all")){ playAll(group,id,card); }
+  });
+  tabs.addEventListener("click", e=>{
+    const t=e.target.closest(".tab"); if(!t) return;
+    group=t.dataset.group;
+    tabs.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+    const f=document.getElementById("filter"); if(f) f.value="";
+    renderGrid("");
+  });
+  document.getElementById("vol").addEventListener("input", e=>{ if(master) master.gain.value=e.target.value/100; });
+  // type-to-speak: each typed letter plays a vowel from the last-played voice
+  function vowelForChar(ch, letters){
+    if(letters.includes(ch)) return ch;
+    if(ch==="y" && letters.includes("i")) return "i";
+    if(!/[a-z0-9]/.test(ch)) return null;
+    return letters[ch.charCodeAt(0) % letters.length];
+  }
+  document.getElementById("say").addEventListener("input", e=>{
+    if(!manifest || !e.data) return;
+    const ch = e.data[e.data.length-1].toLowerCase();
+    const g = last.g || group, id = last.id || manifest.groups[g].speakers[0];
+    const L = vowelForChar(ch, manifest.groups[g].vowels);
+    if(L) playPad(g,id,L,null,null);
+  });
+  // on *.github.io the repo URL is derivable from the page address
+  (function(){
+    const h=location.hostname;
+    if(!h.endsWith(".github.io")) return;
+    const user=h.slice(0,-".github.io".length);
+    const seg=location.pathname.split("/").filter(Boolean);
+    const a=document.getElementById("ghlink");
+    a.href="https://github.com/"+user+"/"+(seg.length?seg[0]:h);
+    a.hidden=false;
+  })();
+  window.addEventListener("resize", sizeScope);
+  // theme toggle (persisted); defaults to OS preference
+  const root=document.documentElement, saved=localStorage.getItem("vvb-theme");
+  if(saved) root.setAttribute("data-theme",saved);
+  document.getElementById("theme").addEventListener("click", ()=>{
+    const cur = root.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+    const next = cur==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next); localStorage.setItem("vvb-theme",next);
+    if(!raf) idle();
+  });
+
+  // ---------- boot ----------
+  fetch("manifest.json").then(r=>{ if(!r.ok) throw new Error("manifest "+r.status); return r.json(); })
+    .then(m=>{ manifest=m; renderTabs(); renderGrid(""); renderVmap(); fillMeta(); sizeScope(); })
+    .catch(e=>{ showError(e); sizeScope(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "name": "VocalSet vowel voice banks",
+  "params": {
+    "target_ms": 80.0,
+    "fade_ms": 3.0,
+    "normalize": "peak",
+    "norm_dbfs": -1.0,
+    "sample_rate_hz": 44100,
+    "steady_floor": 0.6,
+    "bit_depth": 16,
+    "channels": 1
+  },
+  "vowels": {
+    "a": {
+      "ipa": "a",
+      "word": "father"
+    },
+    "e": {
+      "ipa": "ɛ",
+      "word": "bed"
+    },
+    "i": {
+      "ipa": "i",
+      "word": "see"
+    },
+    "o": {
+      "ipa": "o",
+      "word": "go"
+    },
+    "u": {
+      "ipa": "u",
+      "word": "boot"
+    }
+  },
+  "groups": {
+    "female": {
+      "count": 9,
+      "speakers": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "vowels": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ]
+    },
+    "male": {
+      "count": 11,
+      "speakers": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6",
+        "m7",
+        "m8",
+        "m9",
+        "m10",
+        "m11"
+      ],
+      "vowels": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ]
+    }
+  },
+  "attribution": {
+    "dataset": "Wilkins, J., Seetharaman, P., Wahl, A., & Pardo, B. (2018). VocalSet: A Singing Voice Dataset. ISMIR 2018.",
+    "source": "https://zenodo.org/records/1442513",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "note": "Tokens are the 'long straight' sustained tones for each vowel."
+  },
+  "total_clips": 100
+}

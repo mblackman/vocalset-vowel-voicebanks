@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+# Python
+__pycache__/
+*.py[cod]
+# Editors / envs
+.venv/
+.idea/
+.vscode/
+node_modules/
+
+# local preview tooling
+.claude/
